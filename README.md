@@ -1,9 +1,8 @@
 # Tabular Foundation Models: Geleneksel Makine Öğrenmesi Yöntemleriyle Karşılaştırma
 
 
-
 Süleyman Demirel Üniversitesi, Data Science (Yüksek Lisans), bireysel dönem ödevi.
-<br>Öğrenci: İrem Şevval Kaya.
+<br>Öğrenci: İrem Şevval Kaya. 
 <br>Ders sorumlusu: Prof. Dr. Ecir Uğur Küçüksille.
 
 Bu depo, TabPFN-2, TabPFN-3.5 ve TabICLv2 tablo foundation modellerini Logistic Regression ve CatBoost ile üç açık ikili sınıflandırma veri kümesinde karşılaştıran deneylerin kodunu ve ham sonuçlarını içerir. Amaç bir "kazanan" model bulmak değil, hangi koşullarda avantaj veya sınırlılık görüldüğünü aynı protokolle ölçmektir. Üç tekrardan istatistiksel kesin üstünlük çıkarılmamıştır.
@@ -87,7 +86,7 @@ Foundation modellere kategorik sütunlar metin, eksik değerler gerçek NaN olar
 
 ## Deney protokolü
 
-- Her veri kümesinde stratified %80 eğitim / %20 test bölmesi; tohumlar **0, 1, 2**. Tüm modeller aynı bölmeyi kullanır; bu, test indekslerinin özet değeriyle doğrulanır (18. hücre).
+- Her veri kümesinde stratified %80 eğitim / %20 test bölmesi; tohumlar **0, 1, 2**. Tüm modeller aynı bölmeyi kullanır: foundation modellerin kullandığı test bölmesi, test indekslerinin özet değeriyle yeniden hesaplanıp doğrulanır (18. hücre); Logistic Regression ve CatBoost aynı `train_test_split` çağrısını (aynı parametreler ve tohum) kullanır.
 - Test verisi hiçbir modelin ayarında kullanılmaz; tüm ön işleme eğitim bölümünde öğrenilir.
 - Bank Marketing: eğitim bölümünden sınıf oranını koruyan 1.000 / 3.000 / 5.000 örneklik alt kümeler; test bölümü sabit.
 - Eksik veri deneyi (senaryo A): temiz eğitimle eğitilen modeller, test tablosunun hücrelerinin %0, %10 ve %20'si rastgele silinmiş hâline uygulanır. Maske modelden bağımsızdır; tohum `1000 * seed + round(oran * 100)` ile üretilir ve tüm modeller aynı bozulmuş tabloyu alır. Bank Marketing'de yalnızca n = 5.000 kullanılır.
@@ -111,7 +110,8 @@ Deneyler Google Colab'da, Tesla T4 GPU ile çalıştırılmıştır (Python 3.13
    - Colab'da **Secrets (anahtar simgesi)** bölümüne `TABPFN_TOKEN` adıyla ekleyin ve bu deftere erişim izni verin.
    - Anahtarı hiçbir hücreye veya dosyaya yazmayın.
    - Anahtar yoksa TabPFN-3.5 koşuları `[HATA]` verip atlanır; TabPFN-2 ve TabICLv2 çalışmaya devam eder.
-5. Hücreleri sırayla çalıştırın. 4, 6, 7, 8 ve 12. hücrelerin yaptığı işler nihai hâlleriyle 9 ve 13. hücrelerde yeniden yapıldığı için bu beş hücre atlanabilir; atlamazsanız aynı deneyler tekrarlanır ve toplam süre uzar. Colab oturumu kapanırsa 1 (ya da yukarıdaki kurulum komutu), 3 ve 5. hücreleri yeniden çalıştırıp kaldığınız deneyden devam edebilirsiniz; her deney sonuçlarını kendi CSV dosyasına yazar.
+5. Hücreleri sırayla çalıştırın. 4, 6, 7 ve 8. hücrelerin yaptığı işler nihai hâlleriyle 9. hücrede yeniden yapıldığı için bu dört hücre atlanabilir; atlamazsanız aynı deneyler tekrarlanır ve toplam süre uzar. **12. hücre atlanmamalıdır:** foundation model tanımlarını (`FM_MODELS`, `run_fm`) içerir ve 13. hücre bunlara bağlıdır.
+   Colab oturumu kapanırsa 1 (ya da yukarıdaki kurulum komutu), 3 ve 5. hücreleri yeniden çalıştırın. 14. hücreden itibaren deneyler doğrudan devam eder (14. hücre foundation model tanımlarını kendisi yapar); 13. hücreden devam edecekseniz önce 12. hücreyi çalıştırın. Her deney sonuçlarını kendi CSV dosyasına yazar.
 6. Sonuçları karşılaştırmak için defterin sonuna şu hücreyi ekleyebilirsiniz:
    ```python
    a = pd.read_csv("/content/drive/MyDrive/tabular_odev/results_orijinal/all_main_results_raw.csv")
@@ -159,4 +159,4 @@ Deneyler Google Colab'da, Tesla T4 GPU ile çalıştırılmıştır (Python 3.13
 
 ## Üretken yapay zekâ kullanımı
 
-Kod geliştirme, deney tasarımı, literatür kaynaklarının taranması ve rapor taslağı hazırlama aşamalarında Claude (Anthropic) kullanılmıştır. Deneyler öğrenci tarafından Colab'da çalıştırılmıştır. Ayrıntı raporun Bölüm 8'indedir.
+Kod geliştirme, deney tasarımı, literatür kaynaklarının taranması ve rapor taslağı hazırlama aşamalarında Claude (Anthropic) kullanılmıştır. Deneyler öğrenci tarafından Colab'da çalıştırılmıştır.
