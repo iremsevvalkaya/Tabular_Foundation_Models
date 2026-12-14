@@ -1,6 +1,6 @@
 # Tabular Foundation Models: Geleneksel Makine Öğrenmesi Yöntemleriyle Karşılaştırma
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/<KULLANICI_ADI>/<REPO_ADI>/blob/main/Tabular_Foundation_Models.ipynb)
+
 
 Süleyman Demirel Üniversitesi, Data Science (Yüksek Lisans), bireysel dönem ödevi.
 <br>Öğrenci: İrem Şevval Kaya.
