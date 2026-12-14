@@ -1,0 +1,16 @@
+dataset,model,tn,fp,fn,tp
+bank-marketing,CatBoost,7833.7,151.3,828.3,229.7
+bank-marketing,LogReg,7875.0,110.0,881.7,176.3
+bank-marketing,TabICLv2,7816.7,168.3,809.3,248.7
+bank-marketing,TabPFN-2,7853.0,132.0,837.7,220.3
+bank-marketing,TabPFN-3.5,7855.0,130.0,828.0,230.0
+blood-transfusion-service-center,CatBoost,105.0,9.0,25.0,11.0
+blood-transfusion-service-center,LogReg,112.0,2.0,31.0,5.0
+blood-transfusion-service-center,TabICLv2,106.7,7.3,23.7,12.3
+blood-transfusion-service-center,TabPFN-2,107.3,6.7,25.0,11.0
+blood-transfusion-service-center,TabPFN-3.5,106.3,7.7,24.3,11.7
+credit-g,CatBoost,25.7,34.3,12.0,128.0
+credit-g,LogReg,27.7,32.3,18.3,121.7
+credit-g,TabICLv2,28.3,31.7,15.3,124.7
+credit-g,TabPFN-2,27.7,32.3,12.3,127.7
+credit-g,TabPFN-3.5,28.3,31.7,15.0,125.0

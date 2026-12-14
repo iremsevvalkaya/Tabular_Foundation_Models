@@ -1,0 +1,4 @@
+dataset,openml_id,n,p,p_numeric,p_categorical,positive_class,positive_rate,missing_cells
+credit-g,31,1000,20,7,13,good,0.7,0
+blood-transfusion-service-center,1464,748,4,4,0,2,0.238,0
+bank-marketing,1461,45211,15,6,9,2,0.117,0

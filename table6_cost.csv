@@ -1,0 +1,16 @@
+dataset,model,fit_s,predict_s,gpu_mb
+bank-marketing,CatBoost,62.224,0.051,
+bank-marketing,LogReg,0.064,0.046,
+bank-marketing,TabICLv2,0.923,3.629,3367.98
+bank-marketing,TabPFN-2,0.981,12.964,829.028
+bank-marketing,TabPFN-3.5,0.927,12.401,3412.75
+blood-transfusion-service-center,CatBoost,5.103,0.001,
+blood-transfusion-service-center,LogReg,0.008,0.005,
+blood-transfusion-service-center,TabICLv2,0.462,0.293,845.889
+blood-transfusion-service-center,TabPFN-2,0.168,0.269,117.12
+blood-transfusion-service-center,TabPFN-3.5,0.619,0.419,1147.397
+credit-g,CatBoost,58.358,0.003,
+credit-g,LogReg,0.034,0.012,
+credit-g,TabICLv2,0.515,0.619,845.889
+credit-g,TabPFN-2,0.311,0.56,117.12
+credit-g,TabPFN-3.5,0.715,0.782,1735.951

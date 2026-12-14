@@ -1,0 +1,16 @@
+dataset,model,roc_auc,pr_auc,macro_f1,bal_acc
+bank-marketing,LogReg,0.761 ± 0.006,0.394 ± 0.01,0.601 ± 0.017,0.576 ± 0.013
+bank-marketing,CatBoost,0.788 ± 0.004,0.423 ± 0.008,0.63 ± 0.003,0.599 ± 0.003
+bank-marketing,TabPFN-2,0.795 ± 0.004,0.437 ± 0.004,0.627 ± 0.016,0.596 ± 0.014
+bank-marketing,TabPFN-3.5,0.803 ± 0.005,0.453 ± 0.008,0.633 ± 0.016,0.601 ± 0.014
+bank-marketing,TabICLv2,0.796 ± 0.001,0.439 ± 0.006,0.639 ± 0.01,0.607 ± 0.009
+blood-transfusion-service-center,LogReg,0.752 ± 0.032,0.546 ± 0.059,0.551 ± 0.038,0.561 ± 0.024
+blood-transfusion-service-center,CatBoost,0.73 ± 0.053,0.479 ± 0.096,0.627 ± 0.024,0.613 ± 0.02
+blood-transfusion-service-center,TabPFN-2,0.752 ± 0.045,0.514 ± 0.098,0.641 ± 0.015,0.624 ± 0.011
+blood-transfusion-service-center,TabPFN-3.5,0.752 ± 0.043,0.516 ± 0.094,0.645 ± 0.021,0.628 ± 0.017
+blood-transfusion-service-center,TabICLv2,0.746 ± 0.04,0.507 ± 0.102,0.658 ± 0.037,0.639 ± 0.03
+credit-g,LogReg,0.779 ± 0.065,0.894 ± 0.033,0.675 ± 0.042,0.665 ± 0.037
+credit-g,CatBoost,0.781 ± 0.055,0.889 ± 0.035,0.686 ± 0.036,0.671 ± 0.032
+credit-g,TabPFN-2,0.787 ± 0.066,0.896 ± 0.035,0.702 ± 0.046,0.687 ± 0.042
+credit-g,TabPFN-3.5,0.807 ± 0.059,0.909 ± 0.031,0.695 ± 0.066,0.683 ± 0.061
+credit-g,TabICLv2,0.796 ± 0.056,0.903 ± 0.029,0.694 ± 0.054,0.681 ± 0.049
